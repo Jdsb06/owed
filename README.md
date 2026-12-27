@@ -4,6 +4,8 @@ A failed UPI, IMPS, ATM or card payment usually comes back. When it comes back *
 
 **Live:** https://jdsb06.github.io/owed/ (the sample replays a real agent run with no key; add your own Gemini key to run it on a statement)
 
+**Demo video (1:42):** https://youtu.be/pozEHRX7gF8
+
 Built for the AI Agent Hackathon 2026 (Cosmicraft Labs).
 
 ## The problem
