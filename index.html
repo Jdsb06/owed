@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owed: late refunds may come with money</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f3d2e'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23ffd76a' font-family='Georgia'>₹</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Owed</h1>
+  <p>A payment failed and the money came back late. Indian banks may owe you <b>₹100 for each late day</b>. This agent reads your statement and checks.</p>
+</header>
+<main>
+  <section id="left" aria-label="Your statement">
+    <div class="bar"><h2>1. Statement</h2><span class="tag" id="sampleTag">Invented demo data</span></div>
+    <textarea id="csv" spellcheck="false" aria-label="Statement as CSV"></textarea>
+    <table id="rows" hidden><tbody></tbody></table>
+    <div class="actions">
+      <button id="go" class="primary" disabled>Loading…</button>
+      <button id="edit" hidden>Edit statement</button>
+      <label class="file">Open a CSV<input type="file" id="file" accept=".csv,.tsv,.txt"></label>
+    </div>
+    <p id="mode" class="note"></p>
+    <details id="keyBox" hidden>
+      <summary>Run it live with your own Gemini key</summary>
+      <input type="password" id="key" placeholder="Gemini API key" autocomplete="off" aria-label="Gemini API key">
+      <p class="note">The key stays in this tab and goes only to Google. Get a free one at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a>.</p>
+    </details>
+    <p class="note">A live run sends the statement lines to Google's Gemini model, with long numbers hidden but names left in. A free key may let Google use what is sent, so remove anything you would not share.</p>
+  </section>
+  <section id="right" aria-label="What the agent found" aria-live="polite">
+    <div class="bar"><h2>2. Agent</h2><span class="tag" id="runTag" hidden></span></div>
+    <div id="totalBox" hidden><span id="total">₹0</span><span>may be due to you</span></div>
+    <p id="empty" class="note">The agent's steps appear here, one by one.</p>
+    <div id="cases"></div>
+    <div id="ask" hidden></div>
+    <p id="answer" hidden></p>
+    <p id="error" role="alert" hidden></p>
+    <div id="letterBox" hidden>
+      <h3>Your complaint, ready to send</h3>
+      <pre id="letter"></pre>
+      <div class="actions"><button id="copy">Copy</button><button id="cal">Add the 30-day follow-up to my calendar</button></div>
+      <h3>3. The bank replied?</h3>
+      <textarea id="reply" aria-label="The bank's reply"></textarea>
+      <div class="actions"><button id="replyGo" class="primary">What do I do now?</button></div>
+      <div id="next" hidden></div>
+    </div>
+    <details id="log" hidden><summary>Every tool call</summary><ol id="trace"></ol></details>
+  </section>
+</main>
+<footer>
+  <p>The dates and amounts are worked out by plain code from the <a href="https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693&amp;Mode=0" target="_blank" rel="noopener">RBI circular of 20 September 2019</a>; the model decides which lines are failed payments. This is not legal advice. Owed never sends anything for you.</p>
+  <p><a href="https://github.com/Jdsb06/owed" target="_blank" rel="noopener">Source code</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
